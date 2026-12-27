@@ -50,6 +50,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
             animate={animation}
             transition={{ duration: 0.9, ease: 'linear', times: [0, 0.5, 1] }}
             onUpdate={({ x }) => {
+              if (typeof x !== 'number') return;
+
               const crossedCenter = direction === 'forward' ? x <= 0 : x >= 0;
               if (crossedCenter && !hasNavigated.current && targetPath) {
                 hasNavigated.current = true;
