@@ -1,7 +1,7 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 export type Direction = 'forward' | 'backward';
 
@@ -12,78 +12,61 @@ interface PageTransitionContextType {
 const PageTransitionContext = createContext<PageTransitionContextType | undefined>(undefined);
 
 // Tipado explícito con Variants y 'as const' en las curvas Bézier
-const overlayVariants: Variants = {
-  initial: (dir: Direction) => ({
-    x: dir === 'forward' ? '100%' : '-100%',
-    opacity: 0.85,
-  }),
-  animate: {
-    x: '0%',
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      ease: [0.32, 0, 0.24, 1] as const,
-    },
-  },
-  exit: (dir: Direction) => ({
-    x: dir === 'forward' ? '-100%' : '100%',
-    opacity: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.76, 0, 0.24, 1] as const,
-    },
-  }),
-};
-
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [direction, setDirection] = useState<Direction>('forward');
+  const [targetPath, setTargetPath] = useState<string | null>(null);
+  const [viewportWidth, setViewportWidth] = useState(0);
+  const hasNavigated = useRef(false);
+  const animation = useMemo(
+    () => ({
+      x: direction === 'forward'
+        ? [viewportWidth, 0, -viewportWidth]
+        : [-viewportWidth, 0, viewportWidth],
+    }),
+    [direction, viewportWidth],
+  );
 
   const navigateToChapter = (to: string, dir: Direction) => {
-    if (isTransitioning) return;
+    if (isTransitioning || to === location.pathname) return;
 
     setDirection(dir);
+    setTargetPath(to);
+    setViewportWidth(window.innerWidth);
+    hasNavigated.current = false;
     setIsTransitioning(true);
-
-    setTimeout(() => {
-      navigate(to);
-      window.scrollTo(0, 0);
-    }, 450);
   };
 
   return (
     <PageTransitionContext.Provider value={{ navigateToChapter }}>
       {children}
 
-      <AnimatePresence onExitComplete={() => setIsTransitioning(false)}>
-        {isTransitioning && (
+      {isTransitioning && (
           <motion.div
             key="blur-page-turn"
-            custom={direction}
-            variants={overlayVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            onAnimationComplete={(definition) => {
-              if (definition === 'animate') {
-                setIsTransitioning(false);
+            initial={{ x: direction === 'forward' ? viewportWidth : -viewportWidth }}
+            animate={animation}
+            transition={{ duration: 0.9, ease: 'linear', times: [0, 0.5, 1] }}
+            onUpdate={({ x }) => {
+              const crossedCenter = direction === 'forward' ? x <= 0 : x >= 0;
+              if (crossedCenter && !hasNavigated.current && targetPath) {
+                hasNavigated.current = true;
+                navigate(targetPath);
+                window.scrollTo(0, 0);
               }
             }}
-            className="pointer-events-none fixed inset-0 z-9999 backdrop-blur-md bg-light/50 shadow-2xl"
+            onAnimationComplete={() => {
+              setIsTransitioning(false);
+              setTargetPath(null);
+            }}
+            className="pointer-events-none fixed inset-0 z-9999 border-y border-white/45 bg-light/5 shadow-[0_0_48px_rgba(255,255,255,0.2),inset_0_1px_1px_rgba(255,255,255,0.6)] backdrop-blur-sm"
             style={{
-              WebkitMaskImage:
-                direction === 'forward'
-                  ? 'linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%)'
-                  : 'linear-gradient(to left, transparent 0%, black 25%, black 75%, transparent 100%)',
-              maskImage:
-                direction === 'forward'
-                  ? 'linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%)'
-                  : 'linear-gradient(to left, transparent 0%, black 25%, black 75%, transparent 100%)',
+              willChange: 'transform',
             }}
           />
         )}
-      </AnimatePresence>
     </PageTransitionContext.Provider>
   );
 }

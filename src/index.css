@@ -27,13 +27,11 @@
 
   body {
     color: var(--color-light);
-    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    background-color: #0F0F0F;
-    background-image: var(--background-image-radial-crimson);
-    background-attachment: fixed;
+    /* background-attachment: fixed; */
   }
 
   /* Selección de texto personalizada */
@@ -54,4 +52,20 @@
 html, body {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE y Edge */
+}
+
+.custom-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    display: block;
+  }
 }

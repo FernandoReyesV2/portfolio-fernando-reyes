@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import {
   SiReact,
   SiPython,
@@ -62,6 +63,7 @@ export default function ProjectModal({
   techStack = [],
   initialIndex = 0,
 }: ProjectModalProps) {
+  const touchStartX = useRef<number | null>(null);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [prevInitialIndex, setPrevInitialIndex] = useState(initialIndex);
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
@@ -107,16 +109,19 @@ export default function ProjectModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-dark/90 backdrop-blur-md"
+            className="absolute inset-0 bg-light/15 backdrop-blur-xl"
           />
 
           {/* Botón de cierre (✕) */}
           <button
+            type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
-            className="absolute top-6 right-6 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-olive/20 hover:bg-olive text-light border border-olive/40 transition-all duration-300 font-mono text-xl cursor-pointer"
+            title="Cerrar modal"
+            className="absolute top-6 right-6 z-20 isolate overflow-hidden rounded-2xl bg-dark/15  flex items-center justify-center font-mono text-2xl w-14 py-2text-transparent hover:bg-olive/25 cursor-pointer uppercase"
           >
-            ✕
+          
+            <span aria-hidden="true" className="relative z-10 text-light">×</span>
           </button>
 
           {/* Área principal del visor */}
@@ -125,9 +130,9 @@ export default function ProjectModal({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative z-10 flex flex-col items-center max-w-5xl w-full"
+            className="relative z-10 flex flex-col items-center max-w-6xl w-full"
           >
-            {/* LOGOS OFICIALES */}
+            
             {techStack.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
@@ -142,7 +147,7 @@ export default function ProjectModal({
                   return (
                     <div
                       key={techKey}
-                      className="flex flex-col items-center justify-center text-light hover:text-rose transition-colors group cursor-default"
+                      className="flex flex-col items-center justify-center text-olive/70 hover:text-rose transition-colors group cursor-default"
                     >
                       <div className="transition-transform duration-200 group-hover:scale-110 flex items-center justify-center">
                         {tech.icon}
@@ -157,7 +162,20 @@ export default function ProjectModal({
             )}
 
             {/* Contenedor de la imagen y flechas */}
-            <div className="relative w-full flex items-center justify-center">
+            <div
+              className="relative w-full flex items-center justify-center"
+              onTouchStart={(event) => {
+                touchStartX.current = event.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(event) => {
+                if (touchStartX.current === null) return;
+                const deltaX = event.changedTouches[0].clientX - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(deltaX) < 45) return;
+                if (deltaX > 0) handlePrev();
+                else handleNext();
+              }}
+            >
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentIndex}
@@ -171,35 +189,11 @@ export default function ProjectModal({
                 />
               </AnimatePresence>
 
-              {images.length > 1 && (
-                <>
-                  <button
-                    onClick={handlePrev}
-                    aria-label="Imagen anterior"
-                    className="absolute -left-2 md:-left-12 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-olive/30 hover:bg-olive border-none flex items-center justify-center text-light/70 hover:text-light transition-all font-mono text-2xl cursor-pointer"
-                  >
-                    ‹
-                  </button>
-
-                  <button
-                    onClick={handleNext}
-                    aria-label="Imagen siguiente"
-                    className="absolute -right-2 md:-right-12 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-olive/30 hover:bg-olive border-none flex items-center justify-center text-light/70 hover:text-light transition-all font-mono text-2xl cursor-pointer"
-                  >
-                    ›
-                  </button>
-                </>
-              )}
             </div>
 
-            {/* Contador y Paginación */}
+            {/* Paginación */}
             {images.length > 1 && (
-              <div className="flex items-center justify-between w-full max-w-md mt-6 font-mono text-xs tracking-widest text-light">
-                <span className="opacity-75">
-                  {currentIndex + 1} / {images.length}
-                </span>
-
-                <div className="flex gap-2">
+              <div className="mt-6 flex items-center justify-center gap-2">
                   {images.map((_, idx) => (
                     <button
                       key={idx}
@@ -207,15 +201,51 @@ export default function ProjectModal({
                       aria-label={`Ir a imagen ${idx + 1}`}
                       className={`h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
                         idx === currentIndex
-                          ? 'w-6 bg-light'
-                          : 'w-2 bg-light/30 hover:bg-light/60'
+                          ? 'w-6 bg-olive/70'
+                          : 'w-2 bg-olive/50 hover:bg-olive/60'
                       }`}
                     />
                   ))}
-                </div>
               </div>
             )}
           </motion.div>
+
+          {images.length > 1 && (
+            <nav
+              aria-label="Navegación de imágenes"
+              className="absolute bottom-5 left-1/2 z-20 isolate flex h-16 -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-transparent px-3"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] z-0 overflow-hidden rounded-full bg-dark/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1px_0_rgba(255,255,255,0.08)] backdrop-blur-[2px]"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 26%, transparent 58%, rgba(255,255,255,0.08) 100%)',
+                }}
+              />
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Imagen anterior"
+                title="Imagen anterior"
+                className="group relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-light/90 transition-all duration-300 hover:bg-olive/25 hover:text-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
+              >
+                <FiArrowLeft aria-hidden="true" size={22} className="transition-transform group-hover:-translate-x-0.5" />
+              </button>
+              <span aria-live="polite" className="relative z-10 min-w-12 text-center font-mono text-xs tracking-widest text-light">
+                {currentIndex + 1} / {images.length}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Imagen siguiente"
+                title="Imagen siguiente"
+                className="group relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-light/90 transition-all duration-300 hover:bg-olive/25 hover:text-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
+              >
+                <FiArrowRight aria-hidden="true" size={22} className="transition-transform group-hover:translate-x-0.5" />
+              </button>
+            </nav>
+          )}
         </div>
       )}
     </AnimatePresence>

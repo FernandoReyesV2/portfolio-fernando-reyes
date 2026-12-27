@@ -1,3 +1,4 @@
+﻿import { FiArrowLeft, FiArrowRight, FiHome } from 'react-icons/fi';
 import { usePageTransition } from '../context/PageTransitionContext';
 
 interface ChapterNavProps {
@@ -8,39 +9,53 @@ interface ChapterNavProps {
 export default function ChapterNav({ prevPath, nextPath }: ChapterNavProps) {
   const { navigateToChapter } = usePageTransition();
 
-  // Acabado liquid glass translúcido real: permite leer el texto detrás
-  const glassStyle =
-    "backdrop-blur-4xl bg-dark/25 hover:bg-olive/35 active:bg-olive/45 " +
-    "border border-none shadow-[0_4px_16px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.4)] " +
-    "transition-all duration-300 group cursor-pointer select-none";
+  const buttonStyle =
+    'group relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-light/90 ' +
+    'transition-all duration-300 hover:bg-olive/25 hover:text-light active:scale-95 ' +
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light';
 
   return (
-    <>
-      {/* Pestaña Semicircular Izquierda (Capítulo Anterior - Backward) */}
+    <nav
+      aria-label="Navegación entre páginas"
+      className="fixed bottom-5 left-1/2 z-50 isolate flex h-16 w-48 -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-light/50 bg-transparent px-3"
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[2px] z-0 rounded-full bg-dark/15 backdrop-blur-[2px]"
+      />
       {prevPath && (
         <button
+          type="button"
           onClick={() => navigateToChapter(prevPath, 'backward')}
-          aria-label="Capítulo anterior"
-          className={`fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-7 h-14 md:w-16 md:h-28 rounded-r-full border-l-0 hover:w-9 md:hover:w-14 ${glassStyle}`}
+          aria-label="Página anterior"
+          title="Página anterior"
+          className={buttonStyle}
         >
-          <span className="text-light/80 group-hover:text-olive text-2xl md:text-2xl font-bold group-hover:-translate-x-0.5 transition-transform">
-            ‹
-          </span>
+          <FiArrowLeft aria-hidden="true" size={22} className="transition-transform group-hover:-translate-x-0.5" />
         </button>
       )}
 
-      {/* Pestaña Semicircular Derecha (Capítulo Siguiente - Forward) */}
+      <button
+        type="button"
+        onClick={() => navigateToChapter('/', 'backward')}
+        aria-label="Volver al inicio"
+        title="Volver al inicio"
+        className={buttonStyle}
+      >
+        <FiHome aria-hidden="true" size={21} />
+      </button>
+
       {nextPath && (
         <button
+          type="button"
           onClick={() => navigateToChapter(nextPath, 'forward')}
-          aria-label="Capítulo siguiente"
-          className={`fixed right-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-7 h-14 md:w-16 md:h-28  rounded-l-full border-r-0 hover:w-9 md:hover:w-14 ${glassStyle}`}
+          aria-label="Página siguiente"
+          title="Página siguiente"
+          className={buttonStyle}
         >
-          <span className="text-light group-hover:text-olive text-2xl md:text-2xl font-bold group-hover:translate-x-0.5 transition-transform">
-            ›
-          </span>
+          <FiArrowRight aria-hidden="true" size={22} className="transition-transform group-hover:translate-x-0.5" />
         </button>
       )}
-    </>
+    </nav>
   );
 }

@@ -14,7 +14,7 @@ export default function App() {
     <LanguageProvider>
       <Router>
         <PageTransitionProvider>
-          <div className="bg-dark text-olive min-h-screen">
+          <div className="bg-dark text-olive min-h-dvh">
             <CustomCursor />
             <LanguageSwitch />
             <Routes>

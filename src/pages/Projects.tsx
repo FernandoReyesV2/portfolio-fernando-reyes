@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, type Variants } from 'framer-motion';
-import BackToIndex from '../components/BackToIndex';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import { LuScanEye } from 'react-icons/lu';
 import ChapterNav from '../components/ChapterNav';
 import ProjectModal from '../components/ProjectModal';
 import TypewriterText from '../components/TypewriterText';
@@ -64,9 +65,9 @@ function ProjectImageStrip({ images, projectTitle, onOpenModal, language }: Proj
           type="button"
           onClick={() => scroll('left')}
           aria-label="Desplazar a la izquierda"
-          className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-dark/80 hover:bg-olive text-light border border-olive/40 backdrop-blur-sm items-center justify-center font-mono text-base shadow-md opacity-0 group-hover/strip:opacity-100 transition-opacity cursor-pointer select-none"
+          className="hidden md:flex group absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-dark/15 hover:bg-olive/25 text-light backdrop-blur-[2px] items-center justify-center shadow-md opacity-0 group-hover/strip:opacity-100 transition-all duration-300 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
         >
-          ‹
+          <FiArrowLeft aria-hidden="true" size={20} className="relative z-10 transition-transform group-hover:-translate-x-0.5" />
         </button>
       )}
 
@@ -87,8 +88,9 @@ function ProjectImageStrip({ images, projectTitle, onOpenModal, language }: Proj
               className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/item:scale-105"
             />
             <div className="absolute inset-0 bg-dark/25 opacity-0 group-hover/item:opacity-100 transition-opacity flex items-center justify-center">
-              <span className="font-mono text-[10px] text-light bg-dark/80 backdrop-blur-xs px-2 py-0.5 rounded tracking-wider">
-                [ ⤢ {language === 'es' ? 'Ampliar' : 'Zoom'} ]
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-dark/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-light shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1px_0_rgba(255,255,255,0.08)] backdrop-blur-[2px]">
+                <LuScanEye aria-hidden="true" size={13} />
+                {language === 'es' ? 'Ampliar' : 'Zoom'}
               </span>
             </div>
           </div>
@@ -101,9 +103,10 @@ function ProjectImageStrip({ images, projectTitle, onOpenModal, language }: Proj
           type="button"
           onClick={() => scroll('right')}
           aria-label="Desplazar a la derecha"
-          className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-dark/80 hover:bg-olive text-light border border-olive/40 backdrop-blur-sm items-center justify-center font-mono text-base shadow-md opacity-0 group-hover/strip:opacity-100 transition-opacity cursor-pointer select-none"
+          className="hidden md:flex group absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-dark/15 hover:bg-olive/25 text-light backdrop-blur-[2px] items-center justify-center shadow-md opacity-0 group-hover/strip:opacity-100 transition-all duration-300 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
         >
-          ›
+        
+          <FiArrowRight aria-hidden="true" size={20} className="relative z-10 transition-transform group-hover:translate-x-0.5" />
         </button>
       )}
     </div>
@@ -199,7 +202,7 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="relative min-h-screen bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="projects" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
       <ChapterNav prevPath="/" nextPath="/skills" />
 
       {/* Grano */}
@@ -336,14 +339,6 @@ export default function Projects() {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.2, duration: 0.5 }}
-          className="w-full flex justify-center mt-12"
-        >
-          <BackToIndex />
-        </motion.div>
       </div>
 
       {/* Modal con visor completo sincronizado al índice inicial */}

@@ -1,5 +1,4 @@
 import { motion, type Variants } from 'framer-motion';
-import BackToIndex from '../components/BackToIndex';
 import ChapterNav from '../components/ChapterNav';
 import TypewriterText from '../components/TypewriterText';
 import { useLanguage } from '../context/LanguageContext';
@@ -70,7 +69,7 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="relative min-h-screen bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="skills" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
       
       {/* Pestañas laterales de navegación */}
       <ChapterNav prevPath="/projects" nextPath="/experience" />
@@ -157,16 +156,6 @@ export default function Skills() {
             );
           })}
         </div>
-
-        {/* Botón para volver al Home / Index */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8, duration: 0.5 }}
-          className="w-full flex justify-center mt-12"
-        >
-          <BackToIndex />
-        </motion.div>
 
       </div>
     </section>

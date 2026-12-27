@@ -1,14 +1,12 @@
 import { motion, type Variants } from 'framer-motion';
-import BackToIndex from '../components/BackToIndex';
 import ChapterNav from '../components/ChapterNav';
 import TypewriterText from '../components/TypewriterText';
 import { useLanguage } from '../context/LanguageContext';
-// import SpiderLilyBackground from '../components/SpiderLilyBackground';
 
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: (customDelay: number) => ({
-    opacity: 1,
+    opacity: 1, 
     y: 0,
     transition: {
       duration: 0.5,
@@ -72,7 +70,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="relative min-h-screen bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="experience" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
 
       {/* Pestañas laterales de navegación */}
       <ChapterNav prevPath="/skills" nextPath="/contact" />
@@ -213,16 +211,6 @@ export default function Experience() {
             </p>
           </motion.article>
         </div>
-
-        {/* Botón para volver al Home / Index */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.3, duration: 0.5 }}
-          className="w-full flex justify-center mt-12"
-        >
-          <BackToIndex />
-        </motion.div>
 
       </div>
     </section>

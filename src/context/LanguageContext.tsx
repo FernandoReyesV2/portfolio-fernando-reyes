@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 type Language = 'es' | 'en';
 
@@ -65,8 +65,36 @@ const translations: Record<Language, Record<string, string>> = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const LANGUAGE_STORAGE_KEY = 'portfolio-language';
+
+function getInitialLanguage(): Language {
+  if (typeof window === 'undefined') return 'es';
+
+  try {
+    const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (savedLanguage === 'es' || savedLanguage === 'en') return savedLanguage;
+  } catch {
+    // Continue with the browser language if storage is unavailable.
+  }
+
+  const browserLanguages = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+  const preferredLanguage = browserLanguages.find((locale) => /^(es|en)(-|$)/i.test(locale));
+
+  return preferredLanguage?.toLowerCase().startsWith('en') ? 'en' : 'es';
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('es');
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Language selection still works for the current session.
+    }
+  }, [language]);
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === 'es' ? 'en' : 'es'));

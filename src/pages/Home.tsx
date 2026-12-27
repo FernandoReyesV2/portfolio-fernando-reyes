@@ -15,7 +15,7 @@ export default function Home() {
   ];
 
   return (
-    <main className="relative min-h-screen bg-light text-olive flex flex-col justify-center items-center px-4 py-12 overflow-hidden font-sans">
+    <main className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-12 overflow-hidden font-sans">
       {/* Pestañas laterales de navegación (Anterior: Inicio "/", Siguiente: Habilidades "/skills") */}
       <ChapterNav nextPath="/projects" />
 

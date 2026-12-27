@@ -1,5 +1,5 @@
 import { motion, type Variants } from 'framer-motion';
-import BackToIndex from '../components/BackToIndex';
+
 import ChapterNav from '../components/ChapterNav';
 import TypewriterText from '../components/TypewriterText';
 import { useLanguage } from '../context/LanguageContext';
@@ -45,7 +45,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative min-h-screen bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="contact" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
       
       {/* Pestañas laterales de navegación */}
       <ChapterNav prevPath="/experience" />
@@ -171,16 +171,6 @@ export default function Contact() {
           className="mt-16 text-xs font-mono opacity-50 tracking-widest uppercase"
         >
           <p>© {new Date().getFullYear()} Fernando Reyes — {language === 'es' ? 'Ingeniero de Software' : 'Software Engineer'}</p>
-        </motion.div>
-
-        {/* Botón para volver al Home / Index */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.4, duration: 0.5 }}
-          className="w-full flex justify-center mt-12"
-        >
-          <BackToIndex />
         </motion.div>
 
       </div>
