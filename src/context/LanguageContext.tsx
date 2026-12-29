@@ -11,7 +11,7 @@ interface LanguageContextType {
 const translations: Record<Language, Record<string, string>> = {
   es: {
     // General
-    role: 'Desarrollador Frontend Junior | Ingeniero de Software',
+    role: 'Desarrollador Web Junior | Ingeniero de Software',
     backToIndex: '↑ Volver al Índice',
     section: 'SECCIÓN',
     chapter: 'CAPÍTULO',
@@ -37,7 +37,7 @@ const translations: Record<Language, Record<string, string>> = {
   },
   en: {
     // General
-    role: 'Junior Frontend Developer | Software Engineer',
+    role: 'Junior Web Developer | Software Engineer',
     backToIndex: '↑ Back to Index',
     section: 'SECTION',
     chapter: 'CHAPTER',

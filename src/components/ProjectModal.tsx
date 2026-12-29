@@ -109,7 +109,7 @@ export default function ProjectModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-light/15 backdrop-blur-xl"
+            className="absolute inset-0 bg-light/15 backdrop-blur-md"
           />
 
           {/* Botón de cierre (✕) */}
@@ -118,9 +118,9 @@ export default function ProjectModal({
             onClick={onClose}
             aria-label="Cerrar modal"
             title="Cerrar modal"
-            className="absolute top-6 right-6 z-20 isolate overflow-hidden rounded-2xl bg-dark/15  flex items-center justify-center font-mono text-2xl w-14 py-2text-transparent hover:bg-olive/25 cursor-pointer uppercase"
+            className="group fixed top-6 right-6 z-50 isolate flex h-7 w-14 items-center justify-center overflow-hidden rounded-2xl bg-transparent font-mono text-2xl text-light transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
           >
-          
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 rounded-2xl bg-dark/15 backdrop-blur-[2px] transition-colors duration-300 group-hover:bg-olive/25" />
             <span aria-hidden="true" className="relative z-10 text-light">×</span>
           </button>
 
@@ -185,7 +185,7 @@ export default function ProjectModal({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="max-h-[70vh] w-auto max-w-full object-contain select-none rounded-lg shadow-2xl border border-olive/20"
+                  className="max-h-[70vh] w-auto max-w-full object-contain select-none rounded-lg shadow-2xl"
                 />
               </AnimatePresence>
 
@@ -213,15 +213,11 @@ export default function ProjectModal({
           {images.length > 1 && (
             <nav
               aria-label="Navegación de imágenes"
-              className="absolute bottom-5 left-1/2 z-20 isolate flex h-16 -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-transparent px-3"
+              className="absolute bottom-5 left-1/2 z-20 isolate flex h-16 w-48 -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-transparent px-3"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[2px] z-0 overflow-hidden rounded-full bg-dark/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-1px_0_rgba(255,255,255,0.08)] backdrop-blur-[2px]"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 26%, transparent 58%, rgba(255,255,255,0.08) 100%)',
-                }}
+                className="pointer-events-none absolute inset-0 z-0 rounded-full bg-dark/15 backdrop-blur-[2px]"
               />
               <button
                 type="button"
