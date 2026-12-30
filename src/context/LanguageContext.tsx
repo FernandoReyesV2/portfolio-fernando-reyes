@@ -29,6 +29,10 @@ const translations: Record<Language, Record<string, string>> = {
     titleExperience: 'Experiencia y Estudios',
     titleContact: 'Contacto',
 
+    // Skills
+    usedIn: 'Aplicado en',
+    learning: 'Aprendiendo',
+
     // Contact
     contactDesc: 'Disponible para oportunidades laborales en desarrollo frontend, proyectos web o soporte técnico.',
     emailLabel: 'CORREO ELECTRÓNICO',
@@ -54,6 +58,10 @@ const translations: Record<Language, Record<string, string>> = {
     titleSkills: 'Technical Skills',
     titleExperience: 'Experience & Education',
     titleContact: 'Contact',
+
+    // Skills
+    usedIn: 'Used in',
+    learning: 'Learning',
 
     // Contact
     contactDesc: 'Available for job opportunities in frontend development, web projects, or IT support.',

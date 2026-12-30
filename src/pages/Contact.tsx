@@ -45,7 +45,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="contact" className="relative min-h-dvh bg-light text-olive flex flex-col justify-start items-center px-4 py-10 md:py-20 overflow-hidden font-sans">
       
       {/* Pestañas laterales de navegación */}
       <ChapterNav prevPath="/experience" />

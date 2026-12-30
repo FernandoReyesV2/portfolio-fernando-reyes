@@ -1,28 +1,148 @@
-import { motion, type Variants } from 'framer-motion';
+import { useRef } from 'react';
+import { motion } from 'framer-motion';
+import type { IconType } from 'react-icons';
+import {
+  SiDjango,
+  SiFastapi,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiJsonwebtokens,
+  SiMongodb,
+  SiMysql,
+  SiNodedotjs,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiSqlite,
+  SiTailwindcss,
+  SiTypescript,
+} from 'react-icons/si';
+import {
+  LuBookText,
+  LuCable,
+  LuCode,
+  LuDatabase,
+  LuLanguages,
+  LuLaptop,
+  LuMonitor,
+  LuNetwork,
+  LuSettings,
+  LuWorkflow,
+  LuWrench,
+} from 'react-icons/lu';
 import ChapterNav from '../components/ChapterNav';
+import SkillCarousel from '../components/SkillCarousel';
 import TypewriterText from '../components/TypewriterText';
 import { useLanguage } from '../context/LanguageContext';
 // import SpiderLilyBackground from '../components/SpiderLilyBackground';
 
-const categoryVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: (customDelay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: customDelay,
-      ease: [0.25, 0.1, 0.25, 1.0] as const,
-    },
-  }),
-};
+const skillIconRules: Array<[RegExp, IconType]> = [
+  [/react/i, SiReact],
+  [/typescript/i, SiTypescript],
+  [/javascript/i, SiJavascript],
+  [/tailwind/i, SiTailwindcss],
+  [/html/i, SiHtml5],
+  [/responsive/i, LuLaptop],
+  [/node\.js/i, SiNodedotjs],
+  [/python/i, SiPython],
+  [/django/i, SiDjango],
+  [/fastapi/i, SiFastapi],
+  [/jwt|oauth/i, SiJsonwebtokens],
+  [/mysql/i, SiMysql],
+  [/mongodb/i, SiMongodb],
+  [/sqlite/i, SiSqlite],
+  [/postman/i, SiPostman],
+  [/git|github/i, SiGithub],
+  [/vs code/i, LuCode],
+  [/automat|automation/i, LuWorkflow],
+  [/documentaci|documentation/i, LuBookText],
+  [/idioma|language|espa|spanish|ingl|english/i, LuLanguages],
+  [/windows/i, LuMonitor],
+  [/mantenim|maintenance/i, LuSettings],
+  [/soporte|support/i, LuWrench],
+  [/redes|network/i, LuCable],
+  [/sql/i, LuDatabase],
+  [/api|rest/i, LuNetwork],
+];
+
+function SkillIconRibbon({ skills }: { skills: string[] }) {
+  const ribbonRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; startScrollLeft: number } | null>(null);
+
+  return (
+    <div role="group" aria-label="Tecnologías y habilidades" className="w-[65vw] self-center overflow-hidden py-2">
+      <div
+        ref={ribbonRef}
+        onPointerDown={(event) => {
+          if (event.pointerType !== 'mouse' || event.button !== 0) return;
+          const ribbon = ribbonRef.current;
+          if (!ribbon) return;
+          dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startScrollLeft: ribbon.scrollLeft };
+          ribbon.setPointerCapture(event.pointerId);
+          ribbon.style.scrollBehavior = 'auto';
+        }}
+        onPointerMove={(event) => {
+          const drag = dragRef.current;
+          const ribbon = ribbonRef.current;
+          if (!drag || !ribbon || drag.pointerId !== event.pointerId) return;
+          ribbon.scrollLeft = drag.startScrollLeft - (event.clientX - drag.startX);
+        }}
+        onPointerUp={(event) => {
+          if (dragRef.current?.pointerId !== event.pointerId) return;
+          dragRef.current = null;
+          const ribbon = ribbonRef.current;
+          if (!ribbon) return;
+          ribbon.style.scrollBehavior = '';
+          if (ribbon.hasPointerCapture(event.pointerId)) ribbon.releasePointerCapture(event.pointerId);
+        }}
+        onPointerCancel={(event) => {
+          if (dragRef.current?.pointerId !== event.pointerId) return;
+          dragRef.current = null;
+          const ribbon = ribbonRef.current;
+          if (!ribbon) return;
+          ribbon.style.scrollBehavior = '';
+          if (ribbon.hasPointerCapture(event.pointerId)) ribbon.releasePointerCapture(event.pointerId);
+        }}
+        className="flex cursor-grab select-none items-center md:gap-7 gap-1 overflow-x-auto active:cursor-grabbing"
+      >
+        {skills.map((skill, index) => {
+          const Icon = skillIconRules.find(([pattern]) => pattern.test(skill))?.[1] ?? LuCode;
+          return (
+            <motion.div
+              key={skill}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: 1.25 + index * 0.02, ease: 'easeOut' }}
+              className="flex w-20 shrink-0 flex-col items-center gap-1.5 text-center"
+              title={skill}
+            >
+              <Icon aria-hidden="true" className="h-6 w-6 text-olive md:h-10 md:w-10" />
+              <span className="line-clamp-2 md:text-[14px] text-[10px] leading-tight text-olive/80">{skill}</span>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function Skills() {
   const { language, t } = useLanguage();
 
+  const cameras = language === 'es' ? 'Optimizador de Cámaras' : 'Camera Optimizer';
+  const tracker = language === 'es' ? 'Tracker de Entrenamiento' : 'Training Tracker';
+  const arcsa = language === 'es' ? 'Automatización ARCSA' : 'ARCSA Automation';
+  const bot = 'MuditosBot';
+
   const skillCategories = [
     {
       category: 'FRONTEND DEVELOPMENT',
+      summary: language === 'es'
+        ? 'Interfaces responsive que consumen APIs REST.'
+        : 'Responsive interfaces that consume REST APIs.',
+      usedIn: [cameras, tracker, arcsa],
+      // learning: '',
       skills: [
         'React',
         'TypeScript',
@@ -35,12 +155,21 @@ export default function Skills() {
     },
     {
       category: 'BACKEND & DATABASES',
-      skills: ['Node.js', 'Python', 'Django', 'APIs REST', 'JWT & OAuth', 'MySQL', 'MongoDB', 'SQLite'],
+      summary: language === 'es'
+        ? 'APIs REST con autenticación y bases de datos.'
+        : 'REST APIs with authentication and databases.',
+      usedIn: [cameras, tracker, bot],
+      // learning: '',
+      skills: ['Node.js', 'Python', 'Django', 'FastAPI', 'APIs REST', 'JWT & OAuth', 'MySQL', 'MongoDB', 'SQLite'],
     },
     {
       category: language === 'es' ? 'SISTEMAS & SOPORTE TI' : 'IT SUPPORT & SYSTEMS',
+      summary: language === 'es'
+        ? 'Soporte a usuarios y mantenimiento de equipos.'
+        : 'User support and computer maintenance.',
+      // learning: '',
       skills: [
-        language === 'es' ? 'Soporte Técnico L1' : 'L1 Technical Support',
+        language === 'es' ? 'Soporte Técnico Nivel 1' : 'Level 1 Technical Support',
         language === 'es' ? 'Mantenimiento Preventivo/Correctivo' : 'Preventive/Corrective Maintenance',
         'Windows 10/11',
         language === 'es' ? 'Redes Básicas' : 'Basic Networking',
@@ -49,6 +178,11 @@ export default function Skills() {
     },
     {
       category: language === 'es' ? 'HERRAMIENTAS & FLUJO' : 'TOOLS & WORKFLOW',
+      summary: language === 'es'
+        ? 'Control de versiones, pruebas de API y documentación.'
+        : 'Version control, API testing and documentation.',
+      usedIn: [cameras, tracker, bot],
+      // learning: '',
       skills: [
         'Git & GitHub',
         'Postman',
@@ -69,7 +203,7 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="skills" className="relative min-h-dvh bg-light text-olive flex flex-col justify-start items-center px-4 pt-10 md:pt-20 pb-24 overflow-hidden font-sans">
       
       {/* Pestañas laterales de navegación */}
       <ChapterNav prevPath="/projects" nextPath="/experience" />
@@ -94,10 +228,10 @@ export default function Skills() {
       {/* <SpiderLilyBackground /> */}
 
       {/* CONTENIDO PRINCIPAL */}
-      <div key={language} className="relative z-10 max-w-3xl w-full flex flex-col items-center">
+      <div key={language} className="relative z-10 min-h-[calc(100dvh-10rem)] w-full">
         
         {/* Header de Sección */}
-        <div className="text-center mb-16">
+        <div className="text-center">
           <span className="text-sm font-mono tracking-widest uppercase opacity-70 block mb-2">
             <TypewriterText 
               text={`— ${t('section')} II —`} 
@@ -110,51 +244,15 @@ export default function Skills() {
             <TypewriterText 
               text={t('titleSkills')} 
               speed={0.035} 
-              delay={0.5} 
+              delay={0.7} 
               showCursor={false} 
             />
           </h2>
         </div>
 
-        {/* Rejilla / Lista de Habilidades */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-12">
-          {skillCategories.map((group, idx) => {
-            const baseDelay = 0.9 + idx * 0.15;
-
-            return (
-              <motion.div 
-                key={`${group.category}-${idx}`}
-                variants={categoryVariants}
-                initial="hidden"
-                animate="visible"
-                custom={baseDelay}
-                className="border-t border-olive/30 pt-6 flex flex-col justify-start"
-              >
-                {/* Título de Categoría tipeado */}
-                <h3 className="font-mono text-xs md:text-sm font-bold tracking-widest uppercase opacity-80 mb-6">
-                  <TypewriterText 
-                    text={`[ ${group.category} ]`} 
-                    speed={0.015} 
-                    delay={baseDelay} 
-                    showCursor={false} 
-                  />
-                </h3>
-
-                {/* Items de Habilidades */}
-                <ul className="space-y-3">
-                  {group.skills.map((skill, itemIdx) => (
-                    <li 
-                      key={itemIdx}
-                      className="flex items-center text-base md:text-lg text-olive/90"
-                    >
-                      <span className="text-xs font-mono mr-3 opacity-50">•</span>
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            );
-          })}
+        <div className="mt-2 md:mt-20 flex flex-col items-end md:gap-20 gap-5">
+          <SkillIconRibbon skills={[...new Set(skillCategories.flatMap((group) => group.skills))]} />
+          <SkillCarousel categories={skillCategories} />
         </div>
 
       </div>

@@ -202,7 +202,7 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="relative min-h-dvh bg-light text-olive flex flex-col justify-center items-center px-4 py-20 overflow-hidden font-sans">
+    <section id="projects" className="relative min-h-dvh bg-light text-olive flex flex-col justify-start items-center px-8 py-10 md:py-20 overflow-hidden font-sans sm:px-8 lg:px-4">
       <ChapterNav prevPath="/" nextPath="/skills" />
 
       {/* Grano */}
