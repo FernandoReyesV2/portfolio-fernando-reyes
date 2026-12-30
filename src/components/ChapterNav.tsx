@@ -17,11 +17,11 @@ export default function ChapterNav({ prevPath, nextPath }: ChapterNavProps) {
   return (
     <nav
       aria-label="Navegación entre páginas"
-      className="fixed bottom-5 left-1/2 z-50 isolate flex h-16 w-48 -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-transparent px-3"
+      className="fixed bottom-5 left-1/2 z-50 isolate flex h-16 w-48 -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-light/20 bg-dark/35 px-3 shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl"
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 rounded-full bg-dark/15 backdrop-blur-[2px]"
+        className="pointer-events-none absolute inset-0 z-0 rounded-full bg-gradient-to-br from-light/10 via-transparent to-olive/10"
       />
       {prevPath && (
         <button

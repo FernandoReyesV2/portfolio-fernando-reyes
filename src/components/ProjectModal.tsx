@@ -118,9 +118,9 @@ export default function ProjectModal({
             onClick={onClose}
             aria-label="Cerrar modal"
             title="Cerrar modal"
-            className="group fixed top-6 right-6 z-50 isolate flex h-7 w-14 items-center justify-center overflow-hidden rounded-2xl bg-transparent font-mono text-2xl text-light transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
+            className="group fixed top-6 right-6 z-50 isolate flex h-7 w-14 items-center justify-center overflow-hidden rounded-2xl border border-light/20 bg-dark/35 font-mono text-2xl text-light shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
           >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 rounded-2xl bg-dark/15 backdrop-blur-[2px] transition-colors duration-300 group-hover:bg-olive/25" />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 rounded-2xl bg-gradient-to-br from-light/10 via-transparent to-olive/10 transition-colors duration-300 group-hover:from-light/15 group-hover:to-olive/20" />
             <span aria-hidden="true" className="relative z-10 text-light">×</span>
           </button>
 
@@ -213,11 +213,11 @@ export default function ProjectModal({
           {images.length > 1 && (
             <nav
               aria-label="Navegación de imágenes"
-              className="absolute bottom-5 left-1/2 z-20 isolate flex h-16 w-48 -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-transparent px-3"
+              className="absolute bottom-5 left-1/2 z-20 isolate flex h-16 w-48 -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-light/20 bg-dark/35 px-3 shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 rounded-full bg-dark/15 backdrop-blur-[2px]"
+                className="pointer-events-none absolute inset-0 z-0 rounded-full bg-gradient-to-br from-light/10 via-transparent to-olive/10"
               />
               <button
                 type="button"

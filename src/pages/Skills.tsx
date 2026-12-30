@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import {
   SiDjango,
@@ -69,9 +70,34 @@ const skillIconRules: Array<[RegExp, IconType]> = [
 function SkillIconRibbon({ skills }: { skills: string[] }) {
   const ribbonRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ pointerId: number; startX: number; startScrollLeft: number } | null>(null);
+  const [scrollHints, setScrollHints] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const ribbon = ribbonRef.current;
+    if (!ribbon) return;
+
+    const updateScrollHints = () => {
+      setScrollHints({
+        left: ribbon.scrollLeft > 1,
+        right: ribbon.scrollLeft + ribbon.clientWidth < ribbon.scrollWidth - 1,
+      });
+    };
+
+    updateScrollHints();
+    ribbon.addEventListener('scroll', updateScrollHints, { passive: true });
+    const resizeObserver = new ResizeObserver(updateScrollHints);
+    resizeObserver.observe(ribbon);
+    return () => {
+      ribbon.removeEventListener('scroll', updateScrollHints);
+      resizeObserver.disconnect();
+    };
+  }, [skills]);
 
   return (
-    <div role="group" aria-label="Tecnologías y habilidades" className="w-[65vw] self-center overflow-hidden py-2">
+    <div role="group" aria-label="Tecnologías y habilidades" className="relative w-[65vw] self-center py-2">
+      <span aria-hidden="true" className={`pointer-events-none absolute -left-6 top-1/2 z-10 -translate-y-1/2 text-olive/45 transition-opacity duration-200 ${scrollHints.left ? 'opacity-100' : 'opacity-0'}`}>
+        <FiChevronLeft size={18} />
+      </span>
       <div
         ref={ribbonRef}
         onPointerDown={(event) => {
@@ -123,6 +149,9 @@ function SkillIconRibbon({ skills }: { skills: string[] }) {
           );
         })}
       </div>
+      <span aria-hidden="true" className={`pointer-events-none absolute -right-6 top-1/2 z-10 -translate-y-1/2 text-olive/45 transition-opacity duration-200 ${scrollHints.right ? 'opacity-100' : 'opacity-0'}`}>
+        <FiChevronRight size={18} />
+      </span>
     </div>
   );
 }
@@ -240,7 +269,7 @@ export default function Skills() {
               showCursor={false} 
             />
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-olive italic">
+          <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-olive italic">
             <TypewriterText 
               text={t('titleSkills')} 
               speed={0.035} 
@@ -250,7 +279,7 @@ export default function Skills() {
           </h2>
         </div>
 
-        <div className="mt-2 md:mt-20 flex flex-col items-end md:gap-20 gap-5">
+        <div className="mt-4 md:mt-20 flex flex-col items-end md:gap-20 gap-0">
           <SkillIconRibbon skills={[...new Set(skillCategories.flatMap((group) => group.skills))]} />
           <SkillCarousel categories={skillCategories} />
         </div>

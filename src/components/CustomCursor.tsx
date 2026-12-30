@@ -48,7 +48,7 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="custom-cursor pointer-events-none fixed left-0 top-0 z-9999 rounded-full border border-olive backdrop-blur-[1px]"
+      className="custom-cursor pointer-events-none fixed left-0 top-0 z-9999 rounded-full border border-olive backdrop-blur-[2px]"
       style={{ x: pointerX, y: pointerY, translate: '-50% -50%' }}
       animate={{
         width: 28,

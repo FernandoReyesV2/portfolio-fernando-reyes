@@ -82,7 +82,7 @@ export default function Contact() {
               showCursor={false} 
             />
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-olive italic mb-4">
+          <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-olive italic mb-4">
             <TypewriterText 
               text={t('titleContact')} 
               speed={0.035} 

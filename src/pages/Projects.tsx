@@ -65,7 +65,7 @@ function ProjectImageStrip({ images, projectTitle, onOpenModal, language }: Proj
           type="button"
           onClick={() => scroll('left')}
           aria-label="Desplazar a la izquierda"
-          className="hidden md:flex group absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-dark/15 hover:bg-olive/25 text-light backdrop-blur-[2px] items-center justify-center shadow-md opacity-0 group-hover/strip:opacity-100 transition-all duration-300 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
+          className="hidden md:flex group absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-light/20 bg-dark/35 hover:bg-olive/25 text-light backdrop-blur-xl items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] opacity-0 group-hover/strip:opacity-100 transition-all duration-300 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
         >
           <FiArrowLeft aria-hidden="true" size={20} className="relative z-10 transition-transform group-hover:-translate-x-0.5" />
         </button>
@@ -103,7 +103,7 @@ function ProjectImageStrip({ images, projectTitle, onOpenModal, language }: Proj
           type="button"
           onClick={() => scroll('right')}
           aria-label="Desplazar a la derecha"
-          className="hidden md:flex group absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-dark/15 hover:bg-olive/25 text-light backdrop-blur-[2px] items-center justify-center shadow-md opacity-0 group-hover/strip:opacity-100 transition-all duration-300 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
+          className="hidden md:flex group absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-light/20 bg-dark/35 hover:bg-olive/25 text-light backdrop-blur-xl items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] opacity-0 group-hover/strip:opacity-100 transition-all duration-300 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light"
         >
         
           <FiArrowRight aria-hidden="true" size={20} className="relative z-10 transition-transform group-hover:translate-x-0.5" />
@@ -233,7 +233,7 @@ export default function Projects() {
             />
           </span>
           
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-olive italic">
+          <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-olive italic">
             <TypewriterText 
               text={t('titleProjects')} 
               speed={0.035} 

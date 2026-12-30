@@ -113,7 +113,7 @@ export default function SkillCarousel({ categories }: SkillCarouselProps) {
           track.style.scrollBehavior = '';
           if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
         }}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth select-none px-[17.5vw] pb-10 cursor-grab active:cursor-grabbing md:px-[calc(50vw_-_min(27.5vw,_53.335vh))]"
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth select-none px-[17.5vw] pb-10 pt-6 -mt-4 cursor-grab active:cursor-grabbing md:px-[calc(50vw_-_min(27.5vw,_53.335vh))]"
       >
         {/* Slides enter after the icon ribbon, with a short stagger between cards. */}
         {slides.map((slide, index) => (
@@ -123,9 +123,9 @@ export default function SkillCarousel({ categories }: SkillCarouselProps) {
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: cardRevealDuration, delay: cardRevealStart + index * cardRevealStagger, ease: 'easeOut' }}
-            className="group relative isolate flex min-h-[32vh] w-[65vw] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-light/20 bg-dark/15 p-7 text-light shadow-xl backdrop-blur-[2px] [@media(min-height:800px)]:min-h-[45vh] md:w-[55vw] md:max-w-[min(60vw,106.67vh)] md:p-10"
+            className="group relative isolate flex h-auto w-[65vw] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-light/20 bg-dark/35 p-7 text-light shadow-[0_8px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl [@media(min-height:800px)]:min-h-[40vh] md:w-[50vw] md:max-w-[min(60vw,106.67vh)] md:p-10"
           >
-            <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 bg-light/15 backdrop-blur-md`} />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-light/10 via-transparent to-olive/10" />
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full border border-light/15 transition-transform duration-700 group-hover:scale-110" />
             <div className="flex items-start justify-between gap-4">
               <span className="font-mono text-xs tracking-[0.25em] text-light/60">{String(index * (isWide ? 2 : 1) + 1).padStart(2, '0')}</span>
@@ -137,7 +137,7 @@ export default function SkillCarousel({ categories }: SkillCarouselProps) {
             <div className={`grid grow ${isWide ? 'grid-cols-2 gap-8' : 'grid-cols-1'}`}>
               {slide.map((group, groupIndex) => (
                 <section key={group.category} className={`flex min-w-0 flex-col ${isWide && groupIndex === 1 ? 'border-l border-light/15 pl-5 md:pl-8' : ''}`}>
-                  <h3 className={`mb-2 max-w-xl pt-2 font-mono text-xs font-bold tracking-widest text-light/85 sm:text-sm md:mb-5 md:pt-6 md:text-base ${isWide ? 'lg:text-base xl:text-lg' : 'lg:text-xl'}`}>
+                  <h3 className={`mb-2 max-w-xl pt-2 font-mono text-xs font-bold tracking-widest text-light sm:text-sm md:mb-5 md:pt-6 md:text-base ${isWide ? 'lg:text-base xl:text-lg' : 'lg:text-xl'}`}>
                     [ {group.category} ]
                   </h3>
                   {group.summary && (
@@ -145,7 +145,7 @@ export default function SkillCarousel({ categories }: SkillCarouselProps) {
                   )}
                   <ul className="grid grid-cols-2 gap-x-4 gap-y-0 md:gap-y-2">
                     {group.skills.map((skill, itemIdx) => (
-                      <li key={`${group.category}-${itemIdx}`} className={`flex min-w-0 items-start text-xs text-olive/90 sm:text-sm md:text-base ${isWide ? 'lg:text-base xl:text-lg' : 'lg:text-xl'}`}>
+                      <li key={`${group.category}-${itemIdx}`} className={`flex min-w-0 items-start text-xs text-olive sm:text-sm md:text-base ${isWide ? 'lg:text-base xl:text-lg' : 'lg:text-xl'}`}>
                         <span className="mr-1 shrink-0 font-mono text-sm opacity-70 sm:mr-2 sm:text-base md:mr-3 md:text-lg">•</span>
                         <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{skill}</span>
                       </li>
@@ -153,7 +153,7 @@ export default function SkillCarousel({ categories }: SkillCarouselProps) {
                   </ul>
                   {(Boolean(group.usedIn?.length) || group.learning) && (
                     <div className="mt-auto pt-3">
-                      <div className="space-y-1 border-t border-olive/15 pt-3 font-mono text-[10px] text-olive/70 md:text-xs">
+                      <div className="space-y-1 border-t border-olive/15 pt-3 font-mono text-[10px] text-light/55 md:text-xs">
                         {Boolean(group.usedIn?.length) && (
                           <p>{t('usedIn')}: {group.usedIn?.join(' · ')}</p>
                         )}

@@ -107,7 +107,7 @@ export default function Experience() {
               showCursor={false} 
             />
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-olive italic">
+          <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-olive italic">
             <TypewriterText 
               text={t('titleExperience')} 
               speed={0.035} 
